@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento - Hospital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="login-back-button" href="index.html">← Voltar ao login</a>
+<div class="container">
+<h2>Atendimento</h2>
+
+<input id="nome" placeholder="Nome" required>
+<input id="cpf" placeholder="CPF">
+<input id="dataNascimento" placeholder="Data Nascimento">
+<input id="sexo" placeholder="Sexo">
+<input id="nomeMãe" placeholder="Nome Mãe">
+<input id="estadoCivil" placeholder="Estado Civil">
+<input id="endereco" placeholder="Endereço">
+<input id="telefone" placeholder="Telefone">
+<input id="email" placeholder="Email">
+<input id="contatoEMG" placeholder="Contato de Emergência">
+
+<select id="tipo">
+  <option>Convenio</option>
+  <option>Particular</option>
+</select>
+
+<input type="file" id="foto">
+
+<p id="atendimentoStatus" aria-live="polite"></p>
+<button type="button" onclick="cadastrar()">Cadastrar</button>
+</div>
+
+<script>
+async function cadastrar(){
+ const nome = document.getElementById("nome").value.trim();
+ const status = document.getElementById("atendimentoStatus");
+ if (!nome) {
+  status.textContent = "Informe o nome do paciente.";
+  return;
+ }
+ try {
+  const resposta = await fetch("/atendimento",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body: JSON.stringify({
+    nome,
+    cpf: document.getElementById("cpf").value,
+    tipo: document.getElementById("tipo").value,
+    dataNascimento: document.getElementById("dataNascimento").value,
+    sexo: document.getElementById("sexo").value,
+    nomeMae: document.getElementById("nomeMãe").value,
+    estadoCivil: document.getElementById("estadoCivil").value,
+    endereco: document.getElementById("endereco").value,
+    telefone: document.getElementById("telefone").value,
+    email: document.getElementById("email").value,
+    contatoEmergencia: document.getElementById("contatoEMG").value
+   })
+  });
+  const dados = await resposta.json();
+  if (!resposta.ok) throw new Error(dados.erro || "Não foi possível cadastrar.");
+  status.textContent = "Paciente enviado para triagem.";
+  document.querySelectorAll(".container input, .container select").forEach(campo => {
+   if (campo.type !== "file") campo.value = "";
+  });
+ } catch (erro) {
+  status.textContent = erro.message;
+ }
+}
+</script>
+</body>
+</html>

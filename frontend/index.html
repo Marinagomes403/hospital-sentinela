@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Santé Toujours - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+<div class="container login-container">
+  <img src="css/images.png" alt="Logo La Santé Toujours">
+  <h2>La Santé Toujours</h2>
+  <input id="usuario" placeholder="Usuário" autocomplete="username">
+  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
+  <p id="loginErro" class="login-erro" aria-live="polite"></p>
+  <button type="button" onclick="login()">Entrar</button>
+</div>
+
+<script>
+async function login() {
+  const usuario = document.getElementById("usuario").value.trim();
+  const senha = document.getElementById("senha").value;
+  const erro = document.getElementById("loginErro");
+
+  erro.textContent = "";
+  if (!usuario || !senha) {
+    erro.textContent = "Informe usuário e senha.";
+    return;
+  }
+
+  try {
+    const resposta = await fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      usuario,
+      senha
+    })
+    });
+    const data = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(data.erro || "Não foi possível entrar.");
+    }
+
+    localStorage.setItem("hospital_user", JSON.stringify({
+      nome: data.usuario,
+      tipo: data.tipo
+    }));
+
+    const destinos = {
+      triagem: "triagem.html",
+      medico: "medico.html",
+      atendimento: "atendimento.html",
+      almoxarifado: "almoxerifado.html"
+    };
+
+    location.href = destinos[data.tipo] || "index.html";
+  } catch (erroLogin) {
+    erro.textContent = erroLogin.message;
+  }
+}
+
+// Atalho secreto: Ctrl + Alt + A redirecona para admin.html
+window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin.html";
+  }
+});
+</script>
+</body>
+</html>

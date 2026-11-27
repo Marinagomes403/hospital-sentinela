@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #071a2b;
+        color: #f5fbff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(18px, 3vw, 48px);
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 82% 8%, rgba(32, 132, 145, 0.28), transparent 34%),
+          linear-gradient(135deg, #071a2b 0%, #0c2d43 58%, #103c4a 100%);
+      }
+
+      .tv-container {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: clamp(18px, 2.4vh, 30px);
+        width: min(100%, 1800px);
+        height: calc(100vh - clamp(36px, 6vw, 96px));
+        margin: 0 auto;
+      }
+
+      .tv-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 68px;
+      }
+
+      .brand-icon {
+        display: grid;
+        flex: 0 0 auto;
+        width: clamp(52px, 5vw, 72px);
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgba(115, 224, 205, 0.35);
+        border-radius: 18px;
+        background: rgba(57, 178, 158, 0.14);
+        font-size: clamp(28px, 3vw, 42px);
+      }
+
+      .brand-copy {
+        min-width: 0;
+      }
+
+      .brand-name {
+        margin: 0;
+        color: #f5fbff;
+        font-size: clamp(18px, 2vw, 28px);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .brand-subtitle {
+        margin: 6px 0 0;
+        color: #9bb9c7;
+        font-size: clamp(11px, 1vw, 14px);
+        font-weight: 700;
+        letter-spacing: 0.2em;
+      }
+
+      .live-indicator {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-left: auto;
+        color: #b8d2dc;
+        font-size: clamp(11px, 1vw, 14px);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .live-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #66e0b5;
+        box-shadow: 0 0 14px rgba(102, 224, 181, 0.8);
+      }
+
+      .tv-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.8fr);
+        gap: clamp(16px, 2vw, 28px);
+        min-height: 0;
+      }
+
+      .left-panel,
+      .right-panel {
+        display: grid;
+        min-width: 0;
+        min-height: 0;
+        gap: clamp(16px, 2vw, 28px);
+      }
+
+      .left-panel {
+        grid-template-rows: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+
+      .right-panel {
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+
+      .box {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: clamp(22px, 3vw, 48px);
+        border: 1px solid rgba(173, 211, 224, 0.16);
+        border-radius: clamp(18px, 2vw, 28px);
+        background: linear-gradient(145deg, rgba(20, 54, 75, 0.97), rgba(13, 39, 58, 0.97));
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+
+      .local-box {
+        border-color: rgba(102, 224, 181, 0.3);
+        background:
+          radial-gradient(ellipse at 50% 100%, rgba(45, 170, 144, 0.16), transparent 58%),
+          linear-gradient(145deg, #143b50, #102d43);
+      }
+
+      .eyebrow,
+      .box-title {
+        color: #a9c5d1;
+        font-size: clamp(13px, 1.35vw, 20px);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .local-number {
+        margin: clamp(10px, 1.5vh, 18px) 0;
+        color: #6de3bf;
+        font-size: clamp(72px, 9.5vw, 150px);
+        font-weight: 800;
+        line-height: 0.95;
+        text-shadow: 0 0 38px rgba(68, 208, 171, 0.18);
+        overflow-wrap: anywhere;
+      }
+
+      .local-type {
+        color: #f4fbff;
+        font-size: clamp(18px, 2vw, 30px);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .local-hint {
+        max-width: 22ch;
+        margin-top: 18px;
+        color: #9bb9c7;
+        font-size: clamp(13px, 1.25vw, 18px);
+        line-height: 1.5;
+      }
+
+      .history-box {
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: clamp(20px, 2.2vw, 34px);
+        text-align: left;
+      }
+
+      .history-box .box-title {
+        margin-bottom: clamp(14px, 2vh, 24px);
+        color: #d7e8ee;
+        font-size: clamp(12px, 1.15vw, 17px);
+      }
+
+      #history-list {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      #history-list li {
+        padding: 10px 12px;
+        border-left: 3px solid #50bfa5;
+        border-radius: 0 8px 8px 0;
+        background: rgba(162, 197, 211, 0.08);
+        color: #c4d9e1;
+        font-size: clamp(13px, 1.2vw, 18px);
+        font-weight: 600;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .patient-box {
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(38, 149, 151, 0.2), transparent 55%),
+          linear-gradient(145deg, #153d54, #102c43);
+      }
+
+      .patient-box .box-title {
+        margin-bottom: clamp(18px, 3vh, 38px);
+        color: #75ddc0;
+      }
+
+      .patient-name {
+        max-width: 100%;
+        color: #ffffff;
+        font-size: clamp(42px, 7.2vw, 112px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+
+      .patient-hint {
+        margin: clamp(18px, 3vh, 38px) 0 0;
+        color: #a8c4cf;
+        font-size: clamp(14px, 1.5vw, 22px);
+        letter-spacing: 0.04em;
+      }
+
+      .logo-box {
+        min-height: 76px;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 18px clamp(22px, 3vw, 42px);
+        background: rgba(17, 47, 67, 0.76);
+        box-shadow: none;
+      }
+
+      .logo-text {
+        color: #d2e6ec;
+        font-size: clamp(14px, 1.5vw, 22px);
+        font-weight: 700;
+      }
+
+      .logo-note {
+        color: #8eacb9;
+        font-size: clamp(11px, 1vw, 15px);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @keyframes call-pulse {
+        0%, 100% { box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2); }
+        50% { box-shadow: 0 0 0 4px rgba(102, 224, 181, 0.45), 0 18px 54px rgba(39, 183, 151, 0.28); }
+      }
+
+      .flash {
+        animation: call-pulse 0.7s ease-in-out 3;
+      }
+
+      .login-back-button {
+        position: fixed;
+        z-index: 10;
+        right: 12px;
+        bottom: 12px;
+        padding: 8px 12px;
+        border: 1px solid rgba(173, 211, 224, 0.2);
+        border-radius: 8px;
+        background: rgba(7, 26, 43, 0.86);
+        color: #b6d2dc;
+        font-size: 12px;
+        text-decoration: none;
+        opacity: 0.25;
+        transition: opacity 0.2s ease;
+      }
+
+      .login-back-button:hover,
+      .login-back-button:focus-visible {
+        opacity: 1;
+      }
+
+      @media (max-width: 800px), (max-aspect-ratio: 4/3) {
+        body {
+          min-height: 100vh;
+          padding: 18px;
+          overflow: auto;
+        }
+
+        .tv-container {
+          height: auto;
+          min-height: calc(100vh - 36px);
+        }
+
+        .tv-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .left-panel {
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+          grid-template-rows: minmax(220px, auto);
+        }
+
+        .right-panel {
+          grid-template-rows: minmax(320px, 1fr) auto;
+        }
+
+        .patient-name {
+          font-size: clamp(42px, 10vw, 78px);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .tv-header {
+          gap: 10px;
+        }
+
+        .brand-subtitle {
+          letter-spacing: 0.12em;
+        }
+
+        .live-indicator {
+          font-size: 0;
+        }
+
+        .left-panel {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(220px, auto) auto;
+        }
+
+        .history-box {
+          min-height: 190px;
+        }
+
+        .logo-box {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+    <title>Painel de Chamadas - La Santé Toujours</title>
+</head>
+<body>
+
+<a class="login-back-button" href="index.html">← Voltar ao login</a>
+
+<main class="tv-container">
+  <header class="tv-header">
+    <div class="brand-icon" aria-hidden="true">🏥</div>
+    <div class="brand-copy">
+      <p class="brand-name">La Santé Toujours</p>
+      <p class="brand-subtitle">Painel de chamadas</p>
+    </div>
+    <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Atualização ao vivo</div>
+  </header>
+
+  <div class="tv-layout">
+  <aside class="left-panel">
+    <div class="box local-box">
+      <div class="eyebrow">Dirija-se ao</div>
+      <div class="local-type" id="local-type">GUICHÊ</div>
+      <div class="local-number" id="local-number">---</div>
+      <div class="local-hint">Por favor, dirija-se ao local indicado.</div>
+    </div>
+
+    <div class="box history-box">
+      <div class="box-title">ÚLTIMAS CHAMADAS</div>
+      <ul id="history-list"></ul>
+    </div>
+  </aside>
+  <section class="right-panel" aria-live="polite">
+    <div class="box patient-box">
+      <div class="box-title">Paciente chamado</div>
+      <div class="patient-name" id="patient-name">Aguardando chamada</div>
+      <p class="patient-hint">Atenção à chamada no painel, por favor.</p>
+    </div>
+    <div class="box logo-box">
+      <div class="logo-text">Atendimento com cuidado e respeito</div>
+      <div class="logo-note">Sistema hospitalar</div>
+    </div>
+  </section>
+  </div>
+</main>
+<script>
+let ultmold = null;
+// Função criada para buscar a chamada atual e o
+// histórico da TV em tempom real.
+function atualizar() {
+     fetch("/tv/chamada")
+     .then(r => r.json())
+     .then(data => {
+      const chamada= data.chamada;
+      const historico = data.historico || [];
+      if (chamada) {
+        document.getElementById("local-type").innerText = chamada.localTipo || "GUICHÊ";
+        document.getElementById("local-number").innerText = chamada.localNumero || "--";
+        document.getElementById("patient-name").innerText = chamada.paciente || "AGUARDANDO...";
+
+    // Flash visual quando há uma chamada nova
+      if (chamada.id !== ultmold) {
+        ultmold = chamada.id;
+        const patientBox = document.querySelector(".patient-box");
+        patientBox.classList.remove("flash");
+        void patientBox.offsetWidth; //reflow
+        patientBox.classList.add("flash");
+      }
+    }
+    // Histórico
+    const list = document.getElementById("history-list");
+    list.innerHTML = "";
+    historico.slice(0, 4).forEach(h => {
+      const li = document.createElement("li");
+      const tipo = h.localTipo ? h.localTipo.substring(0,4) : "GUIC";
+      li.innerText = `${tipo}. ${h.localNumero} - ${h.paciente}`;
+      list.appendChild(li);
+    });
+  })     
+  .catch(err => console.log("Erro ao buscar chamada:", err));
+}
+// Polling a cada 2 segundos
+atualizar();
+setInterval(atualizar, 2000);
+</script>
+
+</body>
+</html>
