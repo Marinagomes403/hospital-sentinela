@@ -326,18 +326,17 @@ hr {
 /* Imagem */
 .login-container img {
     display: block;
-    width: 160px;
-    height: 160px;
+    width: 200px;
+    height: 200px;
     margin: 0 auto 18px;
     object-fit: contain;
     padding: 8px;
     border-radius: 24px;
-    background: #12374e;
 }
 
 /* Título */
 .login-container h2 {
-    color: #28627a;
+    color: #b58b3b;
     margin-bottom: 25px;
 }
 
